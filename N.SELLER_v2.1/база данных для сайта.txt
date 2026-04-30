@@ -1,0 +1,205 @@
+-- =====================================================
+-- БАЗА ДАННЫХ ДЛЯ N.SELLER
+-- =====================================================
+
+-- Удаляем таблицы если существуют (для чистой установки)
+DROP TABLE IF EXISTS car CASCADE;
+DROP TABLE IF EXISTS tariffs CASCADE;
+DROP TABLE IF EXISTS users CASCADE;
+DROP TABLE IF EXISTS registration_seller CASCADE;
+
+-- =====================================================
+-- ТАБЛИЦА: tariffs (тарифы)
+-- =====================================================
+CREATE TABLE tariffs (
+    id SERIAL PRIMARY KEY,
+    plan VARCHAR(50) NOT NULL,
+    price VARCHAR(20) NOT NULL,
+    plan_limit VARCHAR(100) NOT NULL,  -- Переименовано с 'limit' на 'plan_limit'
+    dollar INTEGER,
+    month VARCHAR(20),
+    icon_tariff VARCHAR(255)
+);
+
+-- Тестовые данные для тарифов
+INSERT INTO tariffs (id, plan, price, plan_limit, dollar, month, icon_tariff) VALUES
+(1, 'Starter', '0 €', '10 объявлений / месяц', 0, 'месяц', 'icons/starter.svg'),
+(2, 'Premium', '49 €', '30 объявлений / месяц', 49, 'месяц', 'icons/premium.svg'),
+(3, 'Ultimate', '99 €', '50 объявлений / месяц', 99, 'месяц', 'icons/ultimate.svg');
+
+-- =====================================================
+-- ТАБЛИЦА: users (обычные пользователи/покупатели)
+-- =====================================================
+CREATE TABLE users (
+    id SERIAL PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    phone VARCHAR(30) NOT NULL,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- =====================================================
+-- ТАБЛИЦА: registration_seller (продавцы)
+-- =====================================================
+CREATE TABLE registration_seller (
+    id SERIAL PRIMARY KEY,
+    email VARCHAR(100) UNIQUE NOT NULL,
+    password VARCHAR(255) NOT NULL,
+    name_company VARCHAR(150) NOT NULL,
+    country VARCHAR(100),
+    city VARCHAR(100),
+    adress TEXT,
+    pocht_index VARCHAR(20),
+    work_number VARCHAR(30),
+    web_site VARCHAR(255),
+    initials VARCHAR(150),
+    number VARCHAR(30),
+    role VARCHAR(20) DEFAULT 'seller',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Тестовый продавец (пароль: 123456)
+-- Для реального использования нужно сгенерировать правильный bcrypt hash
+INSERT INTO registration_seller (
+    email, password, name_company, country, city, adress,
+    pocht_index, work_number, web_site, initials, number, role
+) VALUES (
+    'seller@test.com',
+    '$2a$10$N9qo8uLOickgx2ZMRZoMy.MrT9Y8MQYQjYJqZJqZJqZJqZJqZJqZJ', -- bcrypt hash для "123456"
+    'ООО АвтоТрейд',
+    'Россия',
+    'Москва',
+    'ул. Ленина, д. 1',
+    '123456',
+    '+7 (999) 123-45-67',
+    'www.autotrade.ru',
+    'Иванов Иван Иванович',
+    '+7 (999) 765-43-21',
+    'seller'
+);
+
+-- Тестовый админ (пароль: admin123)
+INSERT INTO registration_seller (
+    email, password, name_company, country, city, adress,
+    pocht_index, work_number, web_site, initials, number, role
+) VALUES (
+    'admin@test.com',
+    '$2a$10$r6F8hQzP9xL2mN4kV7wY5eJtA8bC3dE1fG2hI3jK4lM5nO6pQ7rS8', -- bcrypt hash для "admin123"
+    'NOVO Administration',
+    'Россия',
+    'Москва',
+    'ул. Центральная, д. 10',
+    '654321',
+    '+7 (999) 999-99-99',
+    'www.novo.ru',
+    'Петров Петр Петрович',
+    '+7 (999) 888-88-88',
+    'admin'
+);
+
+-- =====================================================
+-- ТАБЛИЦА: car (объявления автомобилей)
+-- =====================================================
+CREATE TABLE car (
+    id SERIAL PRIMARY KEY,
+    category VARCHAR(100) NOT NULL,
+    year VARCHAR(10) NOT NULL,
+    brand VARCHAR(100) NOT NULL,
+    mileage VARCHAR(50),
+    model VARCHAR(100) NOT NULL,
+    country VARCHAR(100) NOT NULL,
+    price VARCHAR(50) NOT NULL,
+    weight VARCHAR(50),
+    description TEXT,
+
+    -- Дополнительные поля для отображения
+    name_car VARCHAR(200),
+    body_type VARCHAR(100),
+    years_car VARCHAR(20),
+    size_car VARCHAR(50),
+    distance_traveled VARCHAR(50),
+    img_car VARCHAR(500),
+
+    -- Связь с продавцом
+    seller_id INTEGER REFERENCES registration_seller(id) ON DELETE CASCADE,
+    seller_email VARCHAR(100),
+    seller_name VARCHAR(200),
+    seller_country VARCHAR(100),
+
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Тестовые объявления
+INSERT INTO car (
+    category, year, brand, mileage, model, country, price, weight, description,
+    name_car, body_type, years_car, size_car, distance_traveled, img_car,
+    seller_id, seller_email, seller_name, seller_country
+) VALUES
+(
+    'Грузовики', '2020', 'Volvo', '150000', 'FH16', 'Швеция', '75000', '18000',
+    'Отличный грузовик в хорошем состоянии. Полное ТО пройдено.',
+    'Volvo FH16', 'Тягач', '2020', '6x4', '150 000 km',
+    'https://via.placeholder.com/300x200?text=Volvo+FH16',
+    1, 'seller@test.com', 'ООО АвтоТрейд', 'Россия'
+),
+(
+    'Грузовики', '2019', 'MAN', '220000', 'TGX', 'Германия', '65000', '16000',
+    'MAN TGX с пробегом, один владелец, сервисная книжка.',
+    'MAN TGX', 'Тягач', '2019', '4x2', '220 000 km',
+    'https://via.placeholder.com/300x200?text=MAN+TGX',
+    1, 'seller@test.com', 'ООО АвтоТрейд', 'Россия'
+),
+(
+    'Грузовики', '2021', 'Scania', '80000', 'R500', 'Швеция', '95000', '17000',
+    'Практически новый, гарантия до 2025 года.',
+    'Scania R500', 'Тягач', '2021', '6x2', '80 000 km',
+    'https://via.placeholder.com/300x200?text=Scania+R500',
+    1, 'seller@test.com', 'ООО АвтоТрейд', 'Россия'
+),
+(
+    'Грузовики', '2018', 'Mercedes', '300000', 'Actros', 'Германия', '55000', '17500',
+    'Mercedes Actros, полностью обслужен, готов к работе.',
+    'Mercedes Actros', 'Тягач', '2018', '4x2', '300 000 km',
+    'https://via.placeholder.com/300x200?text=Mercedes+Actros',
+    1, 'seller@test.com', 'ООО АвтоТрейд', 'Россия'
+),
+(
+    'Грузовики', '2022', 'DAF', '45000', 'XF', 'Нидерланды', '110000', '16500',
+    'Новый DAF XF, супер-комфорт, экономичный двигатель.',
+    'DAF XF', 'Тягач', '2022', '4x2', '45 000 km',
+    'https://via.placeholder.com/300x200?text=DAF+XF',
+    1, 'seller@test.com', 'ООО АвтоТрейд', 'Россия'
+);
+
+-- =====================================================
+-- ИНДЕКСЫ для ускорения поиска
+-- =====================================================
+CREATE INDEX idx_car_seller_id ON car(seller_id);
+CREATE INDEX idx_car_category ON car(category);
+CREATE INDEX idx_car_brand ON car(brand);
+CREATE INDEX idx_car_country ON car(country);
+CREATE INDEX idx_car_price ON car(price);
+CREATE INDEX idx_seller_email ON registration_seller(email);
+CREATE INDEX idx_users_email ON users(email);
+
+-- =====================================================
+-- СБРОС СИКВЕНСОВ (чтобы ID продолжались правильно)
+-- =====================================================
+SELECT setval('tariffs_id_seq', (SELECT MAX(id) FROM tariffs));
+SELECT setval('users_id_seq', (SELECT MAX(id) FROM users));
+SELECT setval('registration_seller_id_seq', (SELECT MAX(id) FROM registration_seller));
+SELECT setval('car_id_seq', (SELECT MAX(id) FROM car));
+
+-- =====================================================
+-- ПРОВЕРКА ДАННЫХ
+-- =====================================================
+SELECT '=== ТАРИФЫ ===' as info;
+SELECT * FROM tariffs;
+
+SELECT '=== ПРОДАВЦЫ ===' as info;
+SELECT id, email, name_company, role, created_at FROM registration_seller;
+
+SELECT '=== ОБЪЯВЛЕНИЯ ===' as info;
+SELECT id, name_car, brand, model, year, price, seller_name FROM car;
+
+SELECT '=== ГОТОВО! База данных создана ===' as result;

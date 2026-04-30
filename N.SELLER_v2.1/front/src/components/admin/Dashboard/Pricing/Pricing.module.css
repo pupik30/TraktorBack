@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    font-family: 'Manrope', sans-serif;
+}
+
+.wrap {
+    width: 100%;
+    min-height: 1190px;
+    display: flex;
+    flex-direction: column;
+    background-color: #f9f9f9;
+}
+
+.inner {
+    width: 75%;
+    flex: 1;
+    display: flex;
+    margin: 0 auto;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.sectTitle {
+    font-size: 24px;
+    color: #252525;
+    margin-bottom: 20px;
+}
+
+.starterSec {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 2px solid rgba(139, 149, 158, 0.3);
+    padding-bottom: 30px;
+}
+
+.starterRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.otherSec {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+}
+
+.otherRow {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.dates {
+    width: 70%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.payInfo {
+    display: flex;
+    flex-direction: column;
+}
+
+.date {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+}
+
+.date h4 {
+    font-size: 14px;
+    font-weight: 400;
+    color: #868686;
+}
+
+.date p {
+    font-size: 20px;
+    font-weight: 600;
+    color: #009661;
+}
+
+.notice {
+    width: 65%;
+}
+
+.notice p {
+    font-size: 14px;
+    color: #8b959e;
+}
+
+.hl {
+    color: #252525;
+}
+
+.card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    background-color: #fff;
+    border-radius: 12px;
+    padding: 30px 0;
+    transition: transform 0.4s ease;
+}
+
+.card.starter { width: 25%; }
+.card.other { width: 20%; }
+
+.cardHead {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+}
+
+.cardHead img { filter: brightness(0.5); }
+
+.cardTitle {
+    font-size: 16px;
+    color: #252525;
+    margin-top: 10px;
+}
+
+.cardBody {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    flex-direction: column;
+}
+
+.price { font-size: 40px; color: #252525; }
+.limit { font-size: 18px; color: #009661; }
+.sub { font-size: 14px; color: #8b959e; }
+
+.card:hover {
+    border: 1px solid #009661;
+    cursor: pointer;
+    transform: translateY(-5px);
+}
+
+.contactBox {
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+}
+
+.contactBox h3 {
+    width: 80%;
+    font-size: 24px;
+    font-weight: 400;
+    color: #252525;
+    margin-bottom: 20px;
+}
+
+.contactBtn {
+    width: 30%;
+    background: #009661;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 24px;
+    cursor: pointer;
+}
+
+.contactBtn span {
+    font-size: 14px;
+    color: #fff;
+}
+
+.load {
+    width: 100%;
+    min-height: 50vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: #8b959e;
+}

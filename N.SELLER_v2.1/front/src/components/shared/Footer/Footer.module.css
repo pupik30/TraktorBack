@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Manrope:wght@200..800&display=swap');
+
+.foot {
+    width: 100%;
+    height: 318px;
+    background-color: #212026;
+}
+
+.inner {
+    width: 75%;
+    height: 318px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 50px;
+    margin: 0 auto;
+}
+
+.top {
+    width: 100%;
+    height: 120px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logoBox {
+    height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 48px;
+    color: #fff;
+}
+
+.desc {
+    width: 80%;
+    color: rgba(155, 155, 155, 0.6);
+}
+
+.links {
+    width: 28%;
+    height: 69px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+}
+
+.title {
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(155, 155, 155, 0.6);
+}
+
+.row {
+    width: 100%;
+    height: 30px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.link {
+    text-transform: uppercase;
+    font-size: 14px;
+    color: #fff;
+    cursor: pointer;
+}
+
+.social {
+    width: 14%;
+    height: 69px;
+    display: flex;
+    justify-content: space-between;
+    flex-direction: column;
+    gap: 25%;
+}
+
+.icons {
+    width: 85%;
+    height: 39px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.icons a {
+    display: inline-block;
+}
+
+.icons img {
+    width: 32px;
+    height: 32px;
+    cursor: pointer;
+}
+
+.bottom {
+    width: 100%;
+    height: 56px;
+    border-top: 2px solid rgba(155, 155, 155, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.copy {
+    font-weight: 400;
+    font-size: 14px;
+    color: rgba(155, 155, 155, 0.6);
+}

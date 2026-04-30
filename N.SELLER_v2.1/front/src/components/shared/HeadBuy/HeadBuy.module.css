@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&family=Manrope:wght@200..800&display=swap');
+
+.head {
+    width: 100%;
+    height: 88px;
+    display: flex;
+    align-items: center;
+    background-color: #fff;
+    border-bottom: 2px solid rgba(139, 149, 158, 0.1);
+}
+
+.inner {
+    width: 75%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 0 auto;
+}
+
+.left {
+    width: 30%;
+    height: 58px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logoLink {
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'IBM Plex Sans', sans-serif;
+    color: #009661;
+}
+
+.lang {
+    width: 14%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.txt {
+    font-size: 14px;
+}
+
+.arr {
+    width: 10px;
+    height: 15px;
+}
+
+.curr {
+    width: 22%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.search {
+    width: 22%;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.right {
+    width: 30%;
+    display: flex;
+    justify-content: space-between;
+}
+
+.profBtn {
+    background: none;
+    border: none;
+    font-size: 16px;
+    font-weight: 600;
+    color: #009661;
+    cursor: pointer;
+}
+
+.sellBtn {
+    width: 12vw;
+    height: 56px;
+    background-color: rgba(70, 137, 102, 0.1);
+    color: #468966;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+}

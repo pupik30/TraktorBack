@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Manrope', sans-serif;
+}
+
+.wrap {
+    width: 100%;
+    min-height: 100vh;
+    padding: 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f9f9f9;
+}
+
+.box {
+    width: 50%;
+    min-height: 1184px;
+    background-color: #fff;
+}
+
+.inner {
+    width: 90%;
+    min-height: 1150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-evenly;
+    margin: 0 auto;
+}
+
+.head {
+    text-align: center;
+}
+
+.title {
+    font-size: clamp(18px, 5vw, 45px);
+    color: #252525;
+}
+
+.sub {
+    font-size: clamp(12px, 2vw, 16px);
+    color: #8b959e;
+}
+
+.err {
+    width: 80%;
+    padding: 10px;
+    background-color: #ffe6e6;
+    color: #d8000c;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.ok {
+    width: 80%;
+    padding: 10px;
+    background-color: #e6ffe6;
+    color: #009661;
+    border-radius: 4px;
+    text-align: center;
+}
+
+.form {
+    width: 80%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.block {
+    width: 100%;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.legend {
+    font-size: 16px;
+    color: #252525;
+    font-weight: 600;
+}
+
+.row2 {
+    display: flex;
+    gap: 30px;
+}
+
+.field {
+    flex: 1;
+    min-height: 88px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.label {
+    font-size: 14px;
+    color: #8b959e;
+}
+
+.label span {
+    color: #d8000c;
+}
+
+.input {
+    width: 100%;
+    height: 36px;
+    padding: 5px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+}
+
+.input:focus {
+    border-color: #009661;
+    outline: none;
+}
+
+.grid2 {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.checkWrap {
+    width: 100%;
+    display: flex;
+    gap: 20px;
+}
+
+.check {
+    accent-color: #009661;
+    cursor: pointer;
+}
+
+.agree {
+    font-size: 14px;
+    color: #8b959e;
+}
+
+.green {
+    color: #009661;
+    cursor: pointer;
+}
+
+.green:hover {
+    border-bottom: 1px solid #009661;
+}
+
+.btn {
+    width: 12vw;
+    height: 56px;
+    background-color: #009661;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 0 auto;
+}
+
+.btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.loginLink {
+    text-align: center;
+    font-size: 14px;
+    color: #8b959e;
+}
+
+.loginLink .green {
+    text-decoration: none;
+}
+
+.loginLink .green:hover {
+    text-decoration: underline;
+}
